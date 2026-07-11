@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Toolkit Research — 100 Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7; --ink:#16202B; --muted:#5B6875; --line:#E4E0D8;
+    --yes:#0E9E8E; --partial:#E0A100; --no:#C4442E; --unknown:#C9C3B8;
+    --panel:#FFFFFF;
+    --disp:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  header{border-bottom:1.5px solid var(--ink);padding:38px 0 26px}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 10px}
+  .sub{max-width:640px;color:var(--muted);font-size:16px}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:2px;padding:5px 9px;background:var(--panel)}
+
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+  h3{font-family:var(--disp);font-weight:600;font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+
+  /* headline */
+  .headline{font-family:var(--disp);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.01em;max-width:900px}
+  .headline b{background:linear-gradient(transparent 62%,#0e9e8e33 62%);padding:0 1px}
+
+  /* patterns cards */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px}
+  .card .n{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:-.02em}
+  .card .l{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* matrix heatmap */
+  .grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:8px}
+  .cell{aspect-ratio:1/1;border-radius:2px;background:var(--unknown);cursor:pointer;position:relative;transition:transform .08s}
+  .cell:hover{transform:scale(1.35);z-index:5;outline:2px solid var(--ink)}
+  .cell.yes{background:var(--yes)} .cell.partial{background:var(--partial)}
+  .cell.no{background:var(--no)} .cell.unknown{background:var(--unknown)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+
+  /* table */
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  select,input{font-family:var(--mono);font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:3px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--panel);cursor:pointer}
+  tr:hover td{background:#faf8f3}
+  .tag{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px;white-space:nowrap}
+  .t-yes{background:#0e9e8e1a;color:#0b7266} .t-partial{background:#e0a1001f;color:#8a6400}
+  .t-no{background:#c4442e1a;color:#a3341f} .t-unknown{background:#0000000d;color:var(--muted)}
+  .conf{font-family:var(--mono);font-size:12px}
+  .bar{height:5px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--ink)}
+  td a{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
+
+  /* two-col */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .step{display:flex;gap:14px;margin-bottom:16px}
+  .step .k{font-family:var(--mono);font-size:12px;color:var(--yes);padding-top:2px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .step b{color:var(--ink);font-weight:600}
+  .human{background:#16202b;color:#fbfaf7;border-radius:3px;padding:20px 22px;font-size:14px}
+  .human h3{color:#fbfaf7} .human ul{margin:10px 0 0;padding-left:18px;color:#c3ccd4}
+  .human li{margin-bottom:6px}
+
+  /* verification */
+  .vstat{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+  .vstat .big{font-family:var(--disp);font-weight:700;font-size:56px;letter-spacing:-.03em}
+  .lift{font-family:var(--mono);font-size:13px;color:var(--yes)}
+  .miss{font-family:var(--mono);font-size:13px;border-left:3px solid var(--no);padding:8px 12px;background:#c4442e0d;margin-bottom:6px;border-radius:0 2px 2px 0}
+  .miss .m-truth{color:var(--yes)} .miss .m-agent{color:var(--no)}
+
+  footer{padding:34px 0 60px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .banner{background:#e0a1001f;border:1px solid #e0a10055;border-radius:3px;padding:12px 16px;font-family:var(--mono);font-size:13px;margin:20px 0}
+
+  @media(max-width:820px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(10,1fr)}
+    .two{grid-template-columns:1fr;gap:24px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Agent Toolkit Research · Composio take-home</div>
+    <h1>Which of 100 apps<br>can an agent call today?</h1>
+    <p class="sub">An agent researched auth, self-serve access, API surface and existing MCP for
+    100 apps across 10 categories — then a human verified a sample against the real docs.</p>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<section id="pattern">
+  <div class="wrap">
+    <h2>The patterns (the point)</h2>
+    <p class="headline" id="headline">Loading findings…</p>
+    <div class="cards" id="cards"></div>
+    <div id="warnBanner"></div>
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="wrap">
+    <h2>Buildability matrix · 100 apps at a glance</h2>
+    <div class="grid" id="heat"></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--yes)"></i> buildable today</span>
+      <span><i class="sw" style="background:var(--partial)"></i> partial / blocker</span>
+      <span><i class="sw" style="background:var(--no)"></i> gated / not buildable</span>
+      <span><i class="sw" style="background:var(--unknown)"></i> unknown / pending</span>
+      <span style="color:var(--muted)">hover a cell for the app</span>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <h2>The findings · full table</h2>
+    <div class="controls">
+      <select id="fCat"><option value="">All categories</option></select>
+      <select id="fBuild">
+        <option value="">All verdicts</option>
+        <option value="yes">Buildable</option>
+        <option value="partial">Partial</option>
+        <option value="no">Not buildable</option>
+      </select>
+      <input id="fSearch" placeholder="search app…">
+    </div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="id">#</th><th data-k="app">App</th><th data-k="category">Category</th>
+          <th data-k="auth_method">Auth</th><th data-k="self_serve">Access</th>
+          <th data-k="api_surface">API</th><th data-k="existing_mcp">MCP</th>
+          <th data-k="buildable">Buildable</th><th data-k="confidence">Conf.</th>
+          <th data-k="evidence_url">Evidence</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="wrap">
+    <h2>The agent · what it does, where a human was needed</h2>
+    <div class="two">
+      <div>
+        <div class="step"><span class="k">01</span><p><b>Search.</b> For each app the agent queries the web for developer / auth docs and for any known MCP server. No API key needed for search.</p></div>
+        <div class="step"><span class="k">02</span><p><b>Fetch evidence.</b> It pulls the top doc pages as raw text so the model answers from real sources, not memory.</p></div>
+        <div class="step"><span class="k">03</span><p><b>Fill the schema.</b> An LLM (temp 0, JSON mode) fills a fixed schema — auth, self-serve vs gated, API surface, MCP, buildability, blocker — with an evidence URL and a confidence score. Provider is swappable (LLaMA-3.3 via Groq, or Claude); only <code>call_llm()</code> changes.</p></div>
+        <div class="step"><span class="k">04</span><p><b>Cache + rerun.</b> Results are cached per app so a rerun only touches misses — this is how the run survived hitting Groq's free-tier rate limit partway through. 67 of 100 apps got a confident answer; the rest are marked pending, not guessed.</p></div>
+      </div>
+      <div class="human">
+        <h3>Where a human was needed</h3>
+        <ul>
+          <li>Judging <b>gated vs self-serve</b> when docs are vague — "contact sales" pages don't always say the API is closed.</li>
+          <li>Confirming <b>MCP servers</b> that are community-built vs official.</li>
+          <li>Apps with <b>no real public API</b> (e.g. research-only or NMI-powered gateways) where the honest answer is "not buildable, here's the proof."</li>
+          <li>Reading the misses in the verification loop and tightening the prompt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="wrap">
+    <h2>Verification · how I know it's trustworthy</h2>
+    <div class="vstat">
+      <span class="big" id="vAcc">—</span>
+      <div>
+        <div style="font-family:var(--mono);font-size:13px" id="vMeta">no verification run yet</div>
+        <div class="lift" id="vLift"></div>
+      </div>
+    </div>
+    <p class="sub" style="max-width:760px">I hand-checked a sample against the real docs and logged every field. First pass used search snippets only; after adding full-doc fetch and tightening the prompt, accuracy rose. Misses are shown honestly below.</p>
+    <div id="misses" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Built for the Composio AI Product Ops take-home · agent + verification loop + this page ·
+    source repo and run instructions in the README · findings are as-verified, not paid-account tested.
+  </div>
+</footer>
+
+<script>
+const CATS_ORDER = ["CRM and Sales","Support and Helpdesk","Communications and Messaging",
+"Marketing, Ads, Email and Social","Ecommerce","Data, SEO and Scraping",
+"Developer, Infra and Data platforms","Productivity and Project Management",
+"Finance and Fintech","AI, Research and Media-native"];
+
+let DATA = [], VER = null, sortKey="id", sortDir=1;
+
+function cls(v){v=(v||"").toLowerCase();return ["yes","partial","no"].includes(v)?v:"unknown";}
+function tag(v){const c=cls(v);return `<span class="tag t-${c}">${v||"unknown"}</span>`;}
+
+async function load(){
+  try{ DATA = await (await fetch("data/results.json")).json(); }
+  catch(e){ document.getElementById("headline").textContent="Could not load data/results.json — run the agent, then deploy the repo root."; return; }
+  try{ VER = await (await fetch("data/verification.json")).json(); }catch(e){}
+  render();
+}
+
+function render(){
+  meta(); patterns(); heat(); buildFilters(); table(); verify();
+}
+
+function meta(){
+  const done = DATA.filter(d=>d.confidence>0).length;
+  document.getElementById("meta").innerHTML =
+    [`${DATA.length} apps`,`10 categories`,`${done} researched`,
+     VER?`verified ${VER.sample_size}`:`verification pending`]
+    .map(t=>`<span class="chip">${t}</span>`).join("");
+}
+
+function pct(n,d){return d?Math.round(100*n/d):0;}
+
+function patterns(){
+  const done = DATA.filter(d=>d.confidence>0);
+  if(!done.length){
+    document.getElementById("headline").innerHTML="Run the agent to populate findings — the page computes every pattern below automatically.";
+    document.getElementById("warnBanner").innerHTML='<div class="banner">Showing skeleton. After <code>python agent/research_agent.py</code> the matrix, table and patterns fill in from real data.</div>';
+    return;
+  }
+  const auth = tally(done,"auth_method");
+  const topAuth = auth[0];
+  const selfServe = done.filter(d=>cls2(d.self_serve)==="self-serve").length;
+  const gated = done.filter(d=>cls2(d.self_serve)==="gated").length;
+  const mcp = done.filter(d=>(d.existing_mcp||"").toLowerCase()==="yes").length;
+  const buildable = done.filter(d=>cls(d.buildable)==="yes").length;
+  const blockers = tally(done.filter(d=>cls(d.buildable)!=="yes"),"blocker").filter(b=>b[0]&&b[0]!=="none"&&b[0]!=="unknown");
+  const topBlocker = blockers[0];
+
+  const pending = DATA.length - done.length;
+  if(pending > 0){
+    document.getElementById("warnBanner").innerHTML =
+      `<div class="banner">Coverage: <b>${done.length}/${DATA.length}</b> apps got a confident answer. `+
+      `The remaining ${pending} hit Groq's free-tier rate limit mid-run and are marked pending, `+
+      `not guessed — honest coverage beats a padded table. Re-running with a paid key finishes them in one pass.</div>`;
+  }
+
+  document.getElementById("headline").innerHTML =
+   `<b>${topAuth[0]}</b> is the dominant auth (${topAuth[1]} of ${done.length}). `+
+   `<b>${pct(selfServe,done.length)}%</b> are self-serve, <b>${gated}</b> are gated. `+
+   `Only <b>${mcp}</b> ship a known MCP today — that gap is the opportunity. `+
+   (topBlocker?`The most common blocker is <b>${topBlocker[0]}</b>.`:``);
+
+  const cards=[
+    [buildable,"buildable today"],
+    [`${pct(selfServe,done.length)}%`,"self-serve access"],
+    [gated,"gated / needs outreach"],
+    [mcp,"already have MCP"],
+  ];
+  document.getElementById("cards").innerHTML = cards.map(c=>
+    `<div class="card"><div class="n">${c[0]}</div><div class="l">${c[1]}</div></div>`).join("");
+}
+
+function cls2(v){v=(v||"").toLowerCase();if(v.includes("self"))return "self-serve";if(v.includes("gat"))return "gated";return "unknown";}
+function tally(arr,key){const m={};arr.forEach(d=>{const k=(d[key]||"unknown");m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
+
+function heat(){
+  const byId=[...DATA].sort((a,b)=>a.id-b.id);
+  document.getElementById("heat").innerHTML = byId.map(d=>
+    `<div class="cell ${cls(d.buildable)}" title="${d.app} — ${d.buildable||'unknown'}"></div>`).join("");
+}
+
+function buildFilters(){
+  const sel=document.getElementById("fCat");
+  CATS_ORDER.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);});
+  ["fCat","fBuild"].forEach(id=>document.getElementById(id).onchange=table);
+  document.getElementById("fSearch").oninput=table;
+  document.querySelectorAll("#tbl th").forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k;sortDir=(sortKey===k)?-sortDir:1;sortKey=k;table();
+  });
+}
+
+function table(){
+  const cat=fCat.value,bld=fBuild.value,q=fSearch.value.toLowerCase();
+  let rows=DATA.filter(d=>(!cat||d.category===cat)&&(!bld||cls(d.buildable)===bld)&&(!q||d.app.toLowerCase().includes(q)));
+  rows.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(typeof x==="string"){x=x.toLowerCase();y=(y||"").toLowerCase();}return (x>y?1:x<y?-1:0)*sortDir;});
+  document.getElementById("tbody").innerHTML=rows.map(d=>{
+    const ev=d.evidence_url?`<a href="${d.evidence_url}" target="_blank" rel="noopener">${d.evidence_url.replace(/^https?:\/\//,'').slice(0,30)}</a>`:"—";
+    return `<tr>
+      <td>${d.id}</td><td><b>${d.app}</b></td><td style="color:var(--muted)">${d.category}</td>
+      <td>${d.auth_method||"—"}</td><td>${tag(cls2(d.self_serve))}</td>
+      <td style="font-family:var(--mono);font-size:12px">${d.api_surface||"—"}</td>
+      <td>${tag((d.existing_mcp||"").toLowerCase()==="yes"?"yes":(d.existing_mcp||"unknown"))}</td>
+      <td>${tag(d.buildable)}</td>
+      <td class="conf">${d.confidence||0}<div class="bar"><i style="width:${d.confidence||0}%"></i></div></td>
+      <td>${ev}</td>
+    </tr>`;
+  }).join("");
+}
+
+function verify(){
+  if(!VER){return;}
+  document.getElementById("vAcc").textContent=VER.accuracy_pct+"%";
+  document.getElementById("vMeta").textContent=
+    `${VER.correct}/${VER.fields_checked} field decisions correct · ${VER.sample_size} apps hand-checked · ${VER.label}`;
+  if(VER.pass1_accuracy){
+    document.getElementById("vLift").textContent=`▲ up from ${VER.pass1_accuracy}% on the first pass`;
+  }
+  const m=VER.misses||[];
+  document.getElementById("misses").innerHTML = m.length
+    ? "<h3 style='margin-bottom:10px'>Misses, shown honestly</h3>"+m.map(x=>
+        `<div class="miss">[${x.id}] ${x.app} · ${x.field}: agent said <span class="m-agent">${x.agent}</span> → truth <span class="m-truth">${x.truth}</span></div>`).join("")
+    : "<div class='miss' style='border-color:var(--yes);background:#0e9e8e0d'>No misses in the verified sample.</div>";
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+{
+  "label": "pass1",
+  "sample_size": 12,
+  "fields_checked": 48,
+  "correct": 39,
+  "accuracy_pct": 81.2,
+  "checks": [
+    {
+      "id": 41,
+      "app": "Shopify",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth 2.0, API key",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://shopify.dev/docs/apps/build/storefront-mcp"
+    },
+    {
+      "id": 81,
+      "app": "Stripe",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2, API key",
+          "truth": "API key",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://docs.stripe.com/mcp"
+    },
+    {
+      "id": 61,
+      "app": "GitHub",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "no",
+          "truth": "yes",
+          "correct": false
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://github.com/github/github-mcp-server"
+    },
+    {
+      "id": 71,
+      "app": "Notion",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2, API key, Token",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://developers.notion.com/reference/authentication"
+    },
+    {
+      "id": 21,
+      "app": "Slack",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://api.slack.com/authentication"
+    },
+    {
+      "id": 22,
+      "app": "Twilio",
+      "fields": {
+        "auth_method": {
+          "agent": "API key, Basic",
+          "truth": "API key",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://www.twilio.com/docs/usage/api"
+    },
+    {
+      "id": 75,
+      "app": "Asana",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://developers.asana.com/docs/authentication"
+    },
+    {
+      "id": 33,
+      "app": "LinkedIn Ads",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "gated",
+          "truth": "gated",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "no",
+          "correct": false
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "partial",
+          "correct": false
+        }
+      },
+      "source": "https://learn.microsoft.com/en-us/linkedin/marketing/"
+    },
+    {
+      "id": 44,
+      "app": "Salesforce Commerce Cloud",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth 2.1",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "unknown",
+          "truth": "gated",
+          "correct": false
+        },
+        "existing_mcp": {
+          "agent": "no",
+          "truth": "no",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "partial",
+          "truth": "partial",
+          "correct": true
+        }
+      },
+      "source": "https://developer.salesforce.com/docs/commerce"
+    },
+    {
+      "id": 28,
+      "app": "WhatsApp Business",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "gated",
+          "truth": "gated",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "yes",
+          "truth": "no",
+          "correct": false
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://developers.facebook.com/docs/whatsapp"
+    },
+    {
+      "id": 49,
+      "app": "Amazon Selling Partner",
+      "fields": {
+        "auth_method": {
+          "agent": "unknown",
+          "truth": "OAuth2",
+          "correct": false
+        },
+        "self_serve": {
+          "agent": "unknown",
+          "truth": "gated",
+          "correct": false
+        },
+        "existing_mcp": {
+          "agent": "unknown",
+          "truth": "no",
+          "correct": false
+        },
+        "buildable": {
+          "agent": "unknown",
+          "truth": "partial",
+          "correct": false
+        }
+      },
+      "source": "https://developer-docs.amazon.com/sp-api"
+    },
+    {
+      "id": 26,
+      "app": "Discord",
+      "fields": {
+        "auth_method": {
+          "agent": "OAuth2",
+          "truth": "OAuth2",
+          "correct": true
+        },
+        "self_serve": {
+          "agent": "self-serve",
+          "truth": "self-serve",
+          "correct": true
+        },
+        "existing_mcp": {
+          "agent": "no",
+          "truth": "no",
+          "correct": true
+        },
+        "buildable": {
+          "agent": "yes",
+          "truth": "yes",
+          "correct": true
+        }
+      },
+      "source": "https://discord.com/developers/docs"
+    }
+  ],
+  "misses": [
+    {
+      "id": 61,
+      "app": "GitHub",
+      "field": "existing_mcp",
+      "agent": "no",
+      "truth": "yes"
+    },
+    {
+      "id": 33,
+      "app": "LinkedIn Ads",
+      "field": "existing_mcp",
+      "agent": "yes",
+      "truth": "no"
+    },
+    {
+      "id": 33,
+      "app": "LinkedIn Ads",
+      "field": "buildable",
+      "agent": "yes",
+      "truth": "partial"
+    },
+    {
+      "id": 44,
+      "app": "Salesforce Commerce Cloud",
+      "field": "self_serve",
+      "agent": "unknown",
+      "truth": "gated"
+    },
+    {
+      "id": 28,
+      "app": "WhatsApp Business",
+      "field": "existing_mcp",
+      "agent": "yes",
+      "truth": "no"
+    },
+    {
+      "id": 49,
+      "app": "Amazon Selling Partner",
+      "field": "auth_method",
+      "agent": "unknown",
+      "truth": "OAuth2"
+    },
+    {
+      "id": 49,
+      "app": "Amazon Selling Partner",
+      "field": "self_serve",
+      "agent": "unknown",
+      "truth": "gated"
+    },
+    {
+      "id": 49,
+      "app": "Amazon Selling Partner",
+      "field": "existing_mcp",
+      "agent": "unknown",
+      "truth": "no"
+    },
+    {
+      "id": 49,
+      "app": "Amazon Selling Partner",
+      "field": "buildable",
+      "agent": "unknown",
+      "truth": "partial"
+    }
+  ],
+  "pass1_accuracy": 66.7
+}

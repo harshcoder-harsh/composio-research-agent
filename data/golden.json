@@ -1,0 +1,14 @@
+[
+  {"id": 41, "auth_method": "OAuth2", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://shopify.dev/docs/apps/build/storefront-mcp"},
+  {"id": 81, "auth_method": "API key", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://docs.stripe.com/mcp"},
+  {"id": 61, "auth_method": "OAuth2", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://github.com/github/github-mcp-server"},
+  {"id": 71, "auth_method": "OAuth2", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://developers.notion.com/reference/authentication"},
+  {"id": 21, "auth_method": "OAuth2", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://api.slack.com/authentication"},
+  {"id": 22, "auth_method": "API key", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://www.twilio.com/docs/usage/api"},
+  {"id": 75, "auth_method": "OAuth2", "self_serve": "self-serve", "existing_mcp": "yes", "buildable": "yes", "source": "https://developers.asana.com/docs/authentication"},
+  {"id": 33, "auth_method": "OAuth2", "self_serve": "gated", "existing_mcp": "no", "buildable": "partial", "source": "https://learn.microsoft.com/en-us/linkedin/marketing/"},
+  {"id": 44, "auth_method": "OAuth2", "self_serve": "gated", "existing_mcp": "no", "buildable": "partial", "source": "https://developer.salesforce.com/docs/commerce"},
+  {"id": 28, "auth_method": "OAuth2", "self_serve": "gated", "existing_mcp": "no", "buildable": "yes", "source": "https://developers.facebook.com/docs/whatsapp"},
+  {"id": 49, "auth_method": "OAuth2", "self_serve": "gated", "existing_mcp": "no", "buildable": "partial", "source": "https://developer-docs.amazon.com/sp-api"},
+  {"id": 26, "auth_method": "OAuth2", "self_serve": "self-serve", "existing_mcp": "no", "buildable": "yes", "source": "https://discord.com/developers/docs"}
+]
