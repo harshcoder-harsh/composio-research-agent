@@ -58,3 +58,9 @@ alongside). No build step.
 - Findings are as-verified from public docs, not paid-account tested. A "gated / contact
   sales" verdict with evidence is a correct finding, not a failure.
 - Where the agent was wrong, the misses are listed on the page's verification section.
+
+## Honest status
+
+- 67/100 apps got a confident answer; the rest hit Groq free-tier rate limits mid-run and are marked pending, not guessed.
+- Verified a 12-app sample by hand against real docs: 81.2 percent field accuracy, up from a 66.7 percent snippet-only first pass.
+- Known agent weakness: it over-reports MCP servers (said yes for WhatsApp and LinkedIn Ads where none exists) and missed GitHub official MCP. Shown on the page.
